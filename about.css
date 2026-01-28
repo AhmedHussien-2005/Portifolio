@@ -1,0 +1,213 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+
+body,
+html {
+    height: 100%;
+    width: 100%;
+    font-family: 'League Spartan', sans-serif;
+
+}
+
+/* سكشن الخلفية */
+.section1 {
+    width: 100%;
+    height: 100vh;
+    background-image: url("images/Untitled\ Project\ \(7\).jpg");
+    /* غير اسم الصورة حسب عندك */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    color: white;
+
+
+    
+
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 200px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    font-family: Arial, sans-serif;
+    transition: transform 0.5s ease;
+    z-index: 999;
+}
+
+/* لما يختفي */
+.navbar.hide {
+    transform: translateY(-100%);
+}
+
+.logo img {
+    height: 50px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 20px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    position: relative;
+    /* مهم عشان الخط */
+    padding-bottom: 5px;
+    transition: color 0.4s ease;
+    /* تغيير اللون تدريجي */
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    /* سمك الخط */
+    width: 0;
+    /* يبدأ من صفر */
+    background-color: #ffd700;
+    /* اللون الدهبي */
+    transition: width 0.4s ease;
+}
+
+.nav-links a:hover {
+    color: #ffd700;
+    /* الكلمة تتحول للون أصفر */
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+    /* الخط يظهر من الشمال لليمين */
+}
+
+/* أيقونات السوشيال */
+.social-icons a {
+    color: #ddd;
+    margin-left: 20px;
+    font-size: 22px;
+    transition: all 0.3s ease;
+}
+
+/* تويتر */
+.social-icons a:hover .fa-twitter {
+    color: #1DA1F2;
+    text-shadow: 0 0 8px #1DA1F2, 0 0 15px #1DA1F2;
+}
+
+/* لينكد إن */
+.social-icons a:hover .fa-linkedin-in {
+    color: #0A66C2;
+    text-shadow: 0 0 8px #0A66C2, 0 0 15px #0A66C2;
+}
+
+/* فيسبوك */
+.social-icons a:hover .fa-facebook-f {
+    color: #1877F2;
+    text-shadow: 0 0 8px #1877F2, 0 0 15px #1877F2;
+}
+
+/* انستجرام */
+.social-icons a:hover .fa-instagram {
+    color: #C13584;
+    text-shadow: 0 0 8px #C13584, 0 0 15px #C13584;
+}
+
+.nav-links a.active {
+    color: #ffd700; /* أصفر */
+    font-weight: bold;
+}
+
+
+
+
+.about-section {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center; /* خلي الإطار في النص */
+}
+
+.grid-frame {
+  display: grid;
+  grid-template-columns: 30% 70%; /* الكلام أكبر، الصورة أصغر */
+  width: 80%;
+  height: 70%;
+  border: 2px solid rgba(255,255,255,0.15);
+  position: relative;
+}
+
+/* الخط العمودي */
+.grid-frame::before {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 30%;   /* مكان العمود الجديد */
+  width: 1px;
+  background: rgba(255,255,255,0.25);
+}
+
+/* الخطوط الأفقية */
+
+.grid-frame::after {
+  content: "";
+  position: absolute;
+  right: 0;      /* يبدأ من أول العمود بتاع الكلام */
+  left: 0%;   /* يقف قبل ما يوصل للصورة */
+  top: 70%;
+  height: 1px;
+  background: rgba(255,255,255,0.25);
+}
+
+
+/* الصورة */
+.about-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.about-image img {
+  width: 70%;
+  max-width: 280px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* النص */
+.about-text {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.about-text h2 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+  color: #ff4ecd;
+}
+
+.about-text p {
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
